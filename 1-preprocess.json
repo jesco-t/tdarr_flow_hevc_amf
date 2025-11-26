@@ -83,8 +83,8 @@
       "fpEnabled": true,
       "id": "M1lzGnyvY",
       "position": {
-        "x": 276,
-        "y": -444
+        "x": 408,
+        "y": -324
       }
     },
     {
@@ -149,6 +149,33 @@
         "y": -696
       },
       "fpEnabled": true
+    },
+    {
+      "name": "Check Video Bitrate",
+      "sourceRepo": "Community",
+      "pluginName": "checkVideoBitrate",
+      "version": "1.0.0",
+      "id": "WlS2G4OFF",
+      "position": {
+        "x": 276,
+        "y": -432
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "lessThan": "12000"
+      }
+    },
+    {
+      "name": "Do not transcode if bitrate it <12000 kbps.",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "id": "EDp70IOXx",
+      "position": {
+        "x": 120,
+        "y": -324
+      },
+      "fpEnabled": true
     }
   ],
   "flowEdges": [
@@ -210,13 +237,6 @@
     },
     {
       "source": "Qi_90mD-i",
-      "sourceHandle": "4",
-      "target": "M1lzGnyvY",
-      "targetHandle": null,
-      "id": "8AzQi21hl"
-    },
-    {
-      "source": "Qi_90mD-i",
       "sourceHandle": "5",
       "target": "-Bq7xx5br",
       "targetHandle": null,
@@ -270,6 +290,27 @@
       "target": "X96Qx9KJ4",
       "targetHandle": null,
       "id": "j-qJsIGOR"
+    },
+    {
+      "source": "Qi_90mD-i",
+      "sourceHandle": "4",
+      "target": "WlS2G4OFF",
+      "targetHandle": null,
+      "id": "zKqmlOj2L"
+    },
+    {
+      "source": "WlS2G4OFF",
+      "sourceHandle": "2",
+      "target": "M1lzGnyvY",
+      "targetHandle": null,
+      "id": "BZ6p4KZJl"
+    },
+    {
+      "source": "WlS2G4OFF",
+      "sourceHandle": "1",
+      "target": "EDp70IOXx",
+      "targetHandle": null,
+      "id": "dBj5kNzsJ"
     }
   ]
 }
