@@ -1,0 +1,230 @@
+{
+  "_id": "DSIe_eLLU",
+  "name": "Step 2: Video to MKV and h265/av1",
+  "description": "Step 2: Video to MKV and h265/av1",
+  "tags": "",
+  "flowPlugins": [
+    {
+      "name": "Check Video Codec is av1",
+      "sourceRepo": "Community",
+      "pluginName": "checkVideoCodec",
+      "version": "1.0.0",
+      "inputsDB": {
+        "codec": "av1"
+      },
+      "fpEnabled": true,
+      "id": "QJLkYEn9J",
+      "position": {
+        "x": 118.25217288438517,
+        "y": -381.65948142650416
+      }
+    },
+    {
+      "name": "Check Video Codec is h265 (hevc)",
+      "sourceRepo": "Community",
+      "pluginName": "checkVideoCodec",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "rzNsa0Rye",
+      "position": {
+        "x": 92.99230806118865,
+        "y": -457.6179410913416
+      }
+    },
+    {
+      "name": "Check File Extension is MKV",
+      "sourceRepo": "Community",
+      "pluginName": "checkFileExtension",
+      "version": "1.0.0",
+      "inputsDB": {
+        "extensions": "mkv"
+      },
+      "fpEnabled": true,
+      "id": "b6Xol6HRk",
+      "position": {
+        "x": 58.354151862161416,
+        "y": -767.1232668740745
+      }
+    },
+    {
+      "name": "Set Container to MKV",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandSetContainer",
+      "version": "1.0.0",
+      "inputsDB": {
+        "forceConform": "true"
+      },
+      "fpEnabled": true,
+      "id": "sZ4BIdO_T",
+      "position": {
+        "x": 204.95897604296823,
+        "y": -628.6433791509819
+      }
+    },
+    {
+      "name": "Begin Command",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandStart",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "RIv_IRBcO",
+      "position": {
+        "x": 205.08328588251618,
+        "y": -693.5395121098372
+      }
+    },
+    {
+      "name": "Execute",
+      "sourceRepo": "Community",
+      "pluginName": "ffmpegCommandExecute",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "lyO2h-yl4",
+      "position": {
+        "x": 205.0095108671377,
+        "y": -557.5267442558054
+      }
+    },
+    {
+      "name": "Transcode to h265 (CPU)",
+      "sourceRepo": "Community",
+      "pluginName": "runClassicTranscodePlugin",
+      "version": "2.0.0",
+      "inputsDB": {
+        "pluginSourceId": "Community:Tdarr_Plugin_MC93_Migz1FFMPEG_CPU",
+        "bitrate_cutoff": "8000"
+      },
+      "fpEnabled": true,
+      "id": "lVK7rH6Cu",
+      "position": {
+        "x": 142.88900054104832,
+        "y": -309.09162395182307
+      }
+    },
+    {
+      "name": "Input File",
+      "sourceRepo": "Community",
+      "pluginName": "inputFile",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "oC8M33ZUC",
+      "position": {
+        "x": 58.20911467547654,
+        "y": -836.8749223691532
+      }
+    },
+    {
+      "name": "Step 3: Postprocess Video",
+      "sourceRepo": "Community",
+      "pluginName": "goToFlow",
+      "version": "2.0.0",
+      "inputsDB": {
+        "flowId": "fnSIS2m2K"
+      },
+      "fpEnabled": true,
+      "id": "2ZbHMe5Hq",
+      "position": {
+        "x": 426.56674324152453,
+        "y": -420.2800460981901
+      }
+    },
+    {
+      "name": "Transcode using CPU encoder for best quality.",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "id": "UWN4PlMFb",
+      "position": {
+        "x": -36,
+        "y": -312
+      },
+      "fpEnabled": true
+    }
+  ],
+  "flowEdges": [
+    {
+      "source": "RIv_IRBcO",
+      "sourceHandle": "1",
+      "target": "sZ4BIdO_T",
+      "targetHandle": null,
+      "id": "KXanUj-Vm"
+    },
+    {
+      "source": "sZ4BIdO_T",
+      "sourceHandle": "1",
+      "target": "lyO2h-yl4",
+      "targetHandle": null,
+      "id": "vOHVHmu1s"
+    },
+    {
+      "source": "b6Xol6HRk",
+      "sourceHandle": "2",
+      "target": "RIv_IRBcO",
+      "targetHandle": null,
+      "id": "SkHaqyck0"
+    },
+    {
+      "source": "b6Xol6HRk",
+      "sourceHandle": "1",
+      "target": "rzNsa0Rye",
+      "targetHandle": null,
+      "id": "0f8XhAq0W"
+    },
+    {
+      "source": "lyO2h-yl4",
+      "sourceHandle": "1",
+      "target": "rzNsa0Rye",
+      "targetHandle": null,
+      "id": "QZ5l33i2d"
+    },
+    {
+      "source": "rzNsa0Rye",
+      "sourceHandle": "2",
+      "target": "QJLkYEn9J",
+      "targetHandle": null,
+      "id": "RubApS90V"
+    },
+    {
+      "source": "QJLkYEn9J",
+      "sourceHandle": "2",
+      "target": "lVK7rH6Cu",
+      "targetHandle": null,
+      "id": "eEZXAC0yk"
+    },
+    {
+      "source": "oC8M33ZUC",
+      "sourceHandle": "1",
+      "target": "b6Xol6HRk",
+      "targetHandle": null,
+      "id": "e8uOWzYtE"
+    },
+    {
+      "source": "lVK7rH6Cu",
+      "sourceHandle": "1",
+      "target": "2ZbHMe5Hq",
+      "targetHandle": null,
+      "id": "hDa-YNEJ-"
+    },
+    {
+      "source": "QJLkYEn9J",
+      "sourceHandle": "1",
+      "target": "2ZbHMe5Hq",
+      "targetHandle": null,
+      "id": "GetcY8c8G"
+    },
+    {
+      "source": "rzNsa0Rye",
+      "sourceHandle": "1",
+      "target": "2ZbHMe5Hq",
+      "targetHandle": null,
+      "id": "L_19bE6c7"
+    },
+    {
+      "source": "lVK7rH6Cu",
+      "sourceHandle": "2",
+      "target": "2ZbHMe5Hq",
+      "targetHandle": null,
+      "id": "zIH1EYMuX"
+    }
+  ]
+}
