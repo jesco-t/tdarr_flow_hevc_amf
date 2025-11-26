@@ -1,0 +1,293 @@
+{
+  "_id": "dDuhVb_7n",
+  "name": "Step 4: Notify Success",
+  "description": "Step 4: Notify Success",
+  "tags": "",
+  "flowPlugins": [
+    {
+      "name": "Is a TV file?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFileNameIncludes",
+      "version": "2.0.0",
+      "inputsDB": {
+        "terms": "/tv/",
+        "includeFileDirectory": "true"
+      },
+      "fpEnabled": true,
+      "id": "tiBn4bSsc",
+      "position": {
+        "x": 207.87318680787723,
+        "y": -62.746208925335075
+      }
+    },
+    {
+      "name": "Is a Movie file?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFileNameIncludes",
+      "version": "2.0.0",
+      "inputsDB": {
+        "terms": "/movies/",
+        "includeFileDirectory": "true"
+      },
+      "fpEnabled": true,
+      "id": "eaq7EeEjk",
+      "position": {
+        "x": 456,
+        "y": 12
+      }
+    },
+    {
+      "name": "Notify Radarr",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "inputsDB": {
+        "arr_api_key": "7f626dafbec64c8198641234d287f862",
+        "arr_host": "http://192.168.178.165:7878"
+      },
+      "fpEnabled": true,
+      "id": "Sc2W2IDF6",
+      "position": {
+        "x": 432,
+        "y": 84
+      }
+    },
+    {
+      "name": "Notify Sonarr",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "inputsDB": {
+        "arr": "sonarr",
+        "arr_api_key": "55cc518176784b4e9ac32abadbef2f75",
+        "arr_host": "http://192.168.178.165:8989"
+      },
+      "fpEnabled": true,
+      "id": "mQJzP_USK",
+      "position": {
+        "x": 60,
+        "y": 12
+      }
+    },
+    {
+      "name": "Input File",
+      "sourceRepo": "Community",
+      "pluginName": "inputFile",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "KFFcjhpSf",
+      "position": {
+        "x": 207.56634628298482,
+        "y": -128.44078686758826
+      }
+    },
+    {
+      "name": "Apply Radarr or Sonarr naming policy",
+      "sourceRepo": "Community",
+      "pluginName": "applyRadarrOrSonarrNamingPolicy",
+      "version": "1.0.0",
+      "id": "c2V_SUBee",
+      "position": {
+        "x": 408,
+        "y": 216
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "arr_api_key": "7f626dafbec64c8198641234d287f862",
+        "arr_host": "http://192.168.178.165:7878"
+      }
+    },
+    {
+      "name": "Notify Radarr or Sonarr",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "id": "ioR2PhUeV",
+      "position": {
+        "x": 384,
+        "y": 348
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "arr_api_key": "7f626dafbec64c8198641234d287f862",
+        "arr_host": "http://192.168.178.165:7878"
+      }
+    },
+    {
+      "name": "Apply Radarr or Sonarr naming policy",
+      "sourceRepo": "Community",
+      "pluginName": "applyRadarrOrSonarrNamingPolicy",
+      "version": "1.0.0",
+      "id": "OOwHEKpTp",
+      "position": {
+        "x": 36,
+        "y": 144
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "arr": "sonarr",
+        "arr_host": "http://192.168.178.165:8989",
+        "arr_api_key": "55cc518176784b4e9ac32abadbef2f75"
+      }
+    },
+    {
+      "name": "Notify Radarr or Sonarr",
+      "sourceRepo": "Community",
+      "pluginName": "notifyRadarrOrSonarr",
+      "version": "2.0.0",
+      "id": "ci1AxbWJz",
+      "position": {
+        "x": 12,
+        "y": 288
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "arr_api_key": "55cc518176784b4e9ac32abadbef2f75",
+        "arr_host": "http://192.168.178.165:8989"
+      }
+    },
+    {
+      "name": "Wait 30s",
+      "sourceRepo": "Community",
+      "pluginName": "waitTimeout",
+      "version": "1.0.0",
+      "id": "tE21Uwa-U",
+      "position": {
+        "x": 408,
+        "y": 156
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "amount": "30"
+      }
+    },
+    {
+      "name": "Wait 30s",
+      "sourceRepo": "Community",
+      "pluginName": "waitTimeout",
+      "version": "1.0.0",
+      "id": "TGa-1OFqh",
+      "position": {
+        "x": 384,
+        "y": 288
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "amount": "30"
+      }
+    },
+    {
+      "name": "Wait 30s",
+      "sourceRepo": "Community",
+      "pluginName": "waitTimeout",
+      "version": "1.0.0",
+      "id": "B8iO2EIWU",
+      "position": {
+        "x": 36,
+        "y": 72
+      },
+      "fpEnabled": true
+    },
+    {
+      "name": "Wait 30s",
+      "sourceRepo": "Community",
+      "pluginName": "waitTimeout",
+      "version": "1.0.0",
+      "id": "1mtv4hWTg",
+      "position": {
+        "x": 12,
+        "y": 228
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "amount": "30"
+      }
+    }
+  ],
+  "flowEdges": [
+    {
+      "source": "tiBn4bSsc",
+      "sourceHandle": "2",
+      "target": "eaq7EeEjk",
+      "targetHandle": null,
+      "id": "Y4flAZSDb"
+    },
+    {
+      "source": "eaq7EeEjk",
+      "sourceHandle": "1",
+      "target": "Sc2W2IDF6",
+      "targetHandle": null,
+      "id": "Nt763BDX3"
+    },
+    {
+      "source": "tiBn4bSsc",
+      "sourceHandle": "1",
+      "target": "mQJzP_USK",
+      "targetHandle": null,
+      "id": "UPOJ8GjjW"
+    },
+    {
+      "source": "KFFcjhpSf",
+      "sourceHandle": "1",
+      "target": "tiBn4bSsc",
+      "targetHandle": null,
+      "id": "85JI884Uu"
+    },
+    {
+      "source": "Sc2W2IDF6",
+      "sourceHandle": "1",
+      "target": "tE21Uwa-U",
+      "targetHandle": null,
+      "id": "l8MVoRWSw"
+    },
+    {
+      "source": "tE21Uwa-U",
+      "sourceHandle": "1",
+      "target": "c2V_SUBee",
+      "targetHandle": null,
+      "id": "QG88ibj1e"
+    },
+    {
+      "source": "c2V_SUBee",
+      "sourceHandle": "1",
+      "target": "TGa-1OFqh",
+      "targetHandle": null,
+      "id": "2RBnSPml2"
+    },
+    {
+      "source": "TGa-1OFqh",
+      "sourceHandle": "1",
+      "target": "ioR2PhUeV",
+      "targetHandle": null,
+      "id": "aLlxMC9aD"
+    },
+    {
+      "source": "mQJzP_USK",
+      "sourceHandle": "1",
+      "target": "B8iO2EIWU",
+      "targetHandle": null,
+      "id": "S36BVZ6V3"
+    },
+    {
+      "source": "B8iO2EIWU",
+      "sourceHandle": "1",
+      "target": "OOwHEKpTp",
+      "targetHandle": null,
+      "id": "V3BR19Gv_"
+    },
+    {
+      "source": "OOwHEKpTp",
+      "sourceHandle": "1",
+      "target": "1mtv4hWTg",
+      "targetHandle": null,
+      "id": "Tyr23UIs1"
+    },
+    {
+      "source": "1mtv4hWTg",
+      "sourceHandle": "1",
+      "target": "ci1AxbWJz",
+      "targetHandle": null,
+      "id": "kraQqtS_S"
+    }
+  ]
+}
