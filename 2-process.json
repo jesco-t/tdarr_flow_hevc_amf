@@ -5,7 +5,7 @@
   "tags": "",
   "flowPlugins": [
     {
-      "name": "Check Video Codec is av1",
+      "name": "Check Video Codec is AV1",
       "sourceRepo": "Community",
       "pluginName": "checkVideoCodec",
       "version": "1.0.0",
@@ -20,7 +20,7 @@
       }
     },
     {
-      "name": "Check Video Codec is h265 (hevc)",
+      "name": "Check Video Codec is H.265 (hevc)",
       "sourceRepo": "Community",
       "pluginName": "checkVideoCodec",
       "version": "1.0.0",
@@ -86,13 +86,13 @@
       }
     },
     {
-      "name": "Transcode to h265 (CPU)",
+      "name": "Transcode to H.265 (CPU)",
       "sourceRepo": "Community",
       "pluginName": "runClassicTranscodePlugin",
       "version": "2.0.0",
       "inputsDB": {
         "pluginSourceId": "Community:Tdarr_Plugin_MC93_Migz1FFMPEG_CPU",
-        "bitrate_cutoff": "8000"
+        "bitrate_cutoff": "{{{args.variables.user.h265_bitrate}}}"
       },
       "fpEnabled": true,
       "id": "lVK7rH6Cu",
