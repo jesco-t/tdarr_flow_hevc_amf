@@ -5,6 +5,70 @@
   "tags": "",
   "flowPlugins": [
     {
+      "name": "Set H.265 bitrate to 480p.",
+      "sourceRepo": "Community",
+      "pluginName": "setFlowVariable",
+      "version": "1.0.0",
+      "id": "aZejvmdqt",
+      "position": {
+        "x": -240,
+        "y": -480
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "value": "{{{args.userVariables.library.bitrate_480p}}}",
+        "variable": "h265_bitrate"
+      }
+    },
+    {
+      "name": "Set H.265 bitrate to 576p.",
+      "sourceRepo": "Community",
+      "pluginName": "setFlowVariable",
+      "version": "1.0.0",
+      "id": "HiS_fG2_F",
+      "position": {
+        "x": -60,
+        "y": -480
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "value": "{{{args.userVariables.library.bitrate_576p}}}",
+        "variable": "h265_bitrate"
+      }
+    },
+    {
+      "name": "Set H.265 bitrate to 720p.",
+      "sourceRepo": "Community",
+      "pluginName": "setFlowVariable",
+      "version": "1.0.0",
+      "id": "Kxwd_NQaN",
+      "position": {
+        "x": 120,
+        "y": -480
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "value": "{{{args.userVariables.library.bitrate_720p}}}",
+        "variable": "h265_bitrate"
+      }
+    },
+    {
+      "name": "Set H.265 bitrate for 2160p.",
+      "sourceRepo": "Community",
+      "pluginName": "setFlowVariable",
+      "version": "1.0.0",
+      "id": "bunYsqGAT",
+      "position": {
+        "x": 504,
+        "y": -480
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "value": "{{{args.userVariables.library.bitrate_2160p}}}",
+        "variable": "h265_bitrate"
+      }
+    },
+    {
       "name": "Reorder Streams",
       "sourceRepo": "Community",
       "pluginName": "ffmpegCommandRorderStreams",
@@ -68,8 +132,8 @@
       "fpEnabled": true,
       "id": "8METVMjq9",
       "position": {
-        "x": 64.01052024501433,
-        "y": -790.1391593597023
+        "x": 60,
+        "y": -888
       }
     },
     {
@@ -83,8 +147,8 @@
       "fpEnabled": true,
       "id": "M1lzGnyvY",
       "position": {
-        "x": 408,
-        "y": -324
+        "x": 444,
+        "y": -240
       }
     },
     {
@@ -115,30 +179,6 @@
       "fpEnabled": true
     },
     {
-      "name": "Do not transcode anything larger than 1080p.",
-      "sourceRepo": "Community",
-      "pluginName": "comment",
-      "version": "1.0.0",
-      "id": "-Bq7xx5br",
-      "position": {
-        "x": 504,
-        "y": -444
-      },
-      "fpEnabled": true
-    },
-    {
-      "name": "Do not transcode anything smaller than 1080p.",
-      "sourceRepo": "Community",
-      "pluginName": "comment",
-      "version": "1.0.0",
-      "id": "X96Qx9KJ4",
-      "position": {
-        "x": 72,
-        "y": -444
-      },
-      "fpEnabled": true
-    },
-    {
       "name": "Keep subtitles embedded into video file. This is no problem with MKV.",
       "sourceRepo": "Community",
       "pluginName": "comment",
@@ -151,29 +191,84 @@
       "fpEnabled": true
     },
     {
-      "name": "Check Video Bitrate",
+      "name": "Check Video Codec is H.265 (hevc)",
       "sourceRepo": "Community",
-      "pluginName": "checkVideoBitrate",
+      "pluginName": "checkVideoCodec",
       "version": "1.0.0",
-      "id": "WlS2G4OFF",
+      "id": "nmqBAid-v",
       "position": {
         "x": 276,
-        "y": -432
+        "y": -408
       },
-      "fpEnabled": true,
-      "inputsDB": {
-        "lessThan": "12000"
-      }
+      "fpEnabled": true
     },
     {
-      "name": "Do not transcode if bitrate it <12000 kbps.",
+      "name": "Do not transcode or modify anything that is already H.265 or AV1.",
       "sourceRepo": "Community",
       "pluginName": "comment",
       "version": "1.0.0",
-      "id": "EDp70IOXx",
+      "id": "jBPR1lGBD",
       "position": {
-        "x": 120,
+        "x": 168,
+        "y": -252
+      },
+      "fpEnabled": true
+    },
+    {
+      "name": "Check Video Codec is AV1.",
+      "sourceRepo": "Community",
+      "pluginName": "checkVideoCodec",
+      "version": "1.0.0",
+      "id": "Vy87QRkHD",
+      "position": {
+        "x": 372,
         "y": -324
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "codec": "av1"
+      }
+    },
+    {
+      "name": "Set H.265 bitrate to 1080p.",
+      "sourceRepo": "Community",
+      "pluginName": "setFlowVariable",
+      "version": "1.0.0",
+      "id": "1TqCpq9R1",
+      "position": {
+        "x": 312,
+        "y": -480
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "value": "{{{args.userVariables.library.bitrate_1080p}}}",
+        "variable": "h265_bitrate"
+      }
+    },
+    {
+      "name": "Check File Extension (avi,mpg)",
+      "sourceRepo": "Community",
+      "pluginName": "checkFileExtension",
+      "version": "1.0.0",
+      "id": "_rnvAYJ9D",
+      "position": {
+        "x": 60,
+        "y": -828
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "extensions": "avi,mpg"
+      }
+    },
+    {
+      "name": "Do no transcode avi and mpg files automatically.",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "id": "4nU3d7Vwq",
+      "position": {
+        "x": -120,
+        "y": -768
       },
       "fpEnabled": true
     }
@@ -192,13 +287,6 @@
       "target": "sozprEUKy",
       "targetHandle": null,
       "id": "C9S_tSzwO"
-    },
-    {
-      "source": "8METVMjq9",
-      "sourceHandle": "1",
-      "target": "VFTFZCO2Z",
-      "targetHandle": null,
-      "id": "1raX2idZx"
     },
     {
       "source": "VFTFZCO2Z",
@@ -236,81 +324,123 @@
       "id": "QhINJA5rV"
     },
     {
-      "source": "Qi_90mD-i",
-      "sourceHandle": "5",
-      "target": "-Bq7xx5br",
-      "targetHandle": null,
-      "id": "zgXCx_U-9"
-    },
-    {
-      "source": "Qi_90mD-i",
-      "sourceHandle": "6",
-      "target": "-Bq7xx5br",
-      "targetHandle": null,
-      "id": "RK9k18xn-"
-    },
-    {
-      "source": "Qi_90mD-i",
-      "sourceHandle": "7",
-      "target": "-Bq7xx5br",
-      "targetHandle": null,
-      "id": "dJttupXxd"
-    },
-    {
-      "source": "Qi_90mD-i",
-      "sourceHandle": "8",
-      "target": "-Bq7xx5br",
-      "targetHandle": null,
-      "id": "yeAIFq7_Y"
-    },
-    {
-      "source": "Qi_90mD-i",
-      "sourceHandle": "9",
-      "target": "-Bq7xx5br",
-      "targetHandle": null,
-      "id": "3W5v-Y4N1"
-    },
-    {
-      "source": "Qi_90mD-i",
+      "source": "nmqBAid-v",
       "sourceHandle": "1",
-      "target": "X96Qx9KJ4",
+      "target": "jBPR1lGBD",
       "targetHandle": null,
-      "id": "x6U6XC2A6"
+      "id": "5uqZ8T93e"
     },
     {
-      "source": "Qi_90mD-i",
+      "source": "nmqBAid-v",
       "sourceHandle": "2",
-      "target": "X96Qx9KJ4",
+      "target": "Vy87QRkHD",
       "targetHandle": null,
-      "id": "s9Gwv3T4U"
+      "id": "3Oc-E9uzZ"
     },
     {
-      "source": "Qi_90mD-i",
-      "sourceHandle": "3",
-      "target": "X96Qx9KJ4",
+      "source": "Vy87QRkHD",
+      "sourceHandle": "1",
+      "target": "jBPR1lGBD",
       "targetHandle": null,
-      "id": "j-qJsIGOR"
+      "id": "fx3eScKCl"
+    },
+    {
+      "source": "Vy87QRkHD",
+      "sourceHandle": "2",
+      "target": "M1lzGnyvY",
+      "targetHandle": null,
+      "id": "VdnXRvD2z"
+    },
+    {
+      "source": "1TqCpq9R1",
+      "sourceHandle": "1",
+      "target": "nmqBAid-v",
+      "targetHandle": null,
+      "id": "-LPHumNlO"
     },
     {
       "source": "Qi_90mD-i",
       "sourceHandle": "4",
-      "target": "WlS2G4OFF",
+      "target": "1TqCpq9R1",
       "targetHandle": null,
-      "id": "zKqmlOj2L"
+      "id": "ztiVNiXY5"
     },
     {
-      "source": "WlS2G4OFF",
-      "sourceHandle": "2",
-      "target": "M1lzGnyvY",
+      "source": "Qi_90mD-i",
+      "sourceHandle": "6",
+      "target": "bunYsqGAT",
       "targetHandle": null,
-      "id": "BZ6p4KZJl"
+      "id": "r8AAoKTFi"
     },
     {
-      "source": "WlS2G4OFF",
+      "source": "bunYsqGAT",
       "sourceHandle": "1",
-      "target": "EDp70IOXx",
+      "target": "nmqBAid-v",
       "targetHandle": null,
-      "id": "dBj5kNzsJ"
+      "id": "kzdwBYJ2e"
+    },
+    {
+      "source": "Qi_90mD-i",
+      "sourceHandle": "3",
+      "target": "Kxwd_NQaN",
+      "targetHandle": null,
+      "id": "NW8iCHxhE"
+    },
+    {
+      "source": "Kxwd_NQaN",
+      "sourceHandle": "1",
+      "target": "nmqBAid-v",
+      "targetHandle": null,
+      "id": "POCsb3U54"
+    },
+    {
+      "source": "Qi_90mD-i",
+      "sourceHandle": "2",
+      "target": "HiS_fG2_F",
+      "targetHandle": null,
+      "id": "UQMmYgelq"
+    },
+    {
+      "source": "HiS_fG2_F",
+      "sourceHandle": "1",
+      "target": "nmqBAid-v",
+      "targetHandle": null,
+      "id": "TuPUHrNZU"
+    },
+    {
+      "source": "Qi_90mD-i",
+      "sourceHandle": "1",
+      "target": "aZejvmdqt",
+      "targetHandle": null,
+      "id": "afkAdGr3c"
+    },
+    {
+      "source": "aZejvmdqt",
+      "sourceHandle": "1",
+      "target": "nmqBAid-v",
+      "targetHandle": null,
+      "id": "jN2ETac7W"
+    },
+    {
+      "source": "8METVMjq9",
+      "sourceHandle": "1",
+      "target": "_rnvAYJ9D",
+      "targetHandle": null,
+      "id": "9VIvrY3uH"
+    },
+    {
+      "source": "_rnvAYJ9D",
+      "sourceHandle": "2",
+      "target": "VFTFZCO2Z",
+      "targetHandle": null,
+      "id": "Wz1pwEcHn"
+    },
+    {
+      "source": "_rnvAYJ9D",
+      "sourceHandle": "1",
+      "target": "4nU3d7Vwq",
+      "targetHandle": null,
+      "id": "XnvyleD1p"
     }
   ]
 }
