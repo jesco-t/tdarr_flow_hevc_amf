@@ -5,38 +5,6 @@
   "tags": "",
   "flowPlugins": [
     {
-      "name": "Is a TV file?",
-      "sourceRepo": "Community",
-      "pluginName": "checkFileNameIncludes",
-      "version": "2.0.0",
-      "inputsDB": {
-        "terms": "/tv/",
-        "includeFileDirectory": "true"
-      },
-      "fpEnabled": true,
-      "id": "tiBn4bSsc",
-      "position": {
-        "x": 207.87318680787723,
-        "y": -62.746208925335075
-      }
-    },
-    {
-      "name": "Is a Movie file?",
-      "sourceRepo": "Community",
-      "pluginName": "checkFileNameIncludes",
-      "version": "2.0.0",
-      "inputsDB": {
-        "terms": "/movies/",
-        "includeFileDirectory": "true"
-      },
-      "fpEnabled": true,
-      "id": "eaq7EeEjk",
-      "position": {
-        "x": 456,
-        "y": 12
-      }
-    },
-    {
       "name": "Notify Radarr",
       "sourceRepo": "Community",
       "pluginName": "notifyRadarrOrSonarr",
@@ -48,8 +16,8 @@
       "fpEnabled": true,
       "id": "Sc2W2IDF6",
       "position": {
-        "x": 432,
-        "y": 84
+        "x": 324,
+        "y": 12
       }
     },
     {
@@ -82,14 +50,14 @@
       }
     },
     {
-      "name": "Apply Radarr or Sonarr naming policy",
+      "name": "Apply Radarr naming policy",
       "sourceRepo": "Community",
       "pluginName": "applyRadarrOrSonarrNamingPolicy",
       "version": "1.0.0",
       "id": "c2V_SUBee",
       "position": {
-        "x": 408,
-        "y": 216
+        "x": 312,
+        "y": 144
       },
       "fpEnabled": true,
       "inputsDB": {
@@ -98,14 +66,14 @@
       }
     },
     {
-      "name": "Notify Radarr or Sonarr",
+      "name": "Notify Radarr",
       "sourceRepo": "Community",
       "pluginName": "notifyRadarrOrSonarr",
       "version": "2.0.0",
       "id": "ioR2PhUeV",
       "position": {
-        "x": 384,
-        "y": 348
+        "x": 288,
+        "y": 288
       },
       "fpEnabled": true,
       "inputsDB": {
@@ -114,7 +82,7 @@
       }
     },
     {
-      "name": "Apply Radarr or Sonarr naming policy",
+      "name": "Apply Sonarr naming policy",
       "sourceRepo": "Community",
       "pluginName": "applyRadarrOrSonarrNamingPolicy",
       "version": "1.0.0",
@@ -131,7 +99,7 @@
       }
     },
     {
-      "name": "Notify Radarr or Sonarr",
+      "name": "Notify Sonarr",
       "sourceRepo": "Community",
       "pluginName": "notifyRadarrOrSonarr",
       "version": "2.0.0",
@@ -143,7 +111,8 @@
       "fpEnabled": true,
       "inputsDB": {
         "arr_api_key": "55cc518176784b4e9ac32abadbef2f75",
-        "arr_host": "http://192.168.178.165:8989"
+        "arr_host": "http://192.168.178.165:8989",
+        "arr": "sonarr"
       }
     },
     {
@@ -153,8 +122,8 @@
       "version": "1.0.0",
       "id": "tE21Uwa-U",
       "position": {
-        "x": 408,
-        "y": 156
+        "x": 312,
+        "y": 84
       },
       "fpEnabled": true,
       "inputsDB": {
@@ -168,8 +137,8 @@
       "version": "1.0.0",
       "id": "TGa-1OFqh",
       "position": {
-        "x": 384,
-        "y": 288
+        "x": 288,
+        "y": 228
       },
       "fpEnabled": true,
       "inputsDB": {
@@ -183,8 +152,8 @@
       "version": "1.0.0",
       "id": "B8iO2EIWU",
       "position": {
-        "x": 36,
-        "y": 72
+        "x": 48,
+        "y": 84
       },
       "fpEnabled": true
     },
@@ -202,37 +171,25 @@
       "inputsDB": {
         "amount": "30"
       }
+    },
+    {
+      "name": "Is file tv show?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "id": "Djj1CxB32",
+      "position": {
+        "x": 204,
+        "y": -60
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "variable": "{{{args.variables.user.isShow}}}",
+        "value": "true"
+      }
     }
   ],
   "flowEdges": [
-    {
-      "source": "tiBn4bSsc",
-      "sourceHandle": "2",
-      "target": "eaq7EeEjk",
-      "targetHandle": null,
-      "id": "Y4flAZSDb"
-    },
-    {
-      "source": "eaq7EeEjk",
-      "sourceHandle": "1",
-      "target": "Sc2W2IDF6",
-      "targetHandle": null,
-      "id": "Nt763BDX3"
-    },
-    {
-      "source": "tiBn4bSsc",
-      "sourceHandle": "1",
-      "target": "mQJzP_USK",
-      "targetHandle": null,
-      "id": "UPOJ8GjjW"
-    },
-    {
-      "source": "KFFcjhpSf",
-      "sourceHandle": "1",
-      "target": "tiBn4bSsc",
-      "targetHandle": null,
-      "id": "85JI884Uu"
-    },
     {
       "source": "Sc2W2IDF6",
       "sourceHandle": "1",
@@ -288,6 +245,27 @@
       "target": "ci1AxbWJz",
       "targetHandle": null,
       "id": "kraQqtS_S"
+    },
+    {
+      "source": "KFFcjhpSf",
+      "sourceHandle": "1",
+      "target": "Djj1CxB32",
+      "targetHandle": null,
+      "id": "wE2C9CKyk"
+    },
+    {
+      "source": "Djj1CxB32",
+      "sourceHandle": "1",
+      "target": "mQJzP_USK",
+      "targetHandle": null,
+      "id": "J1eAIZ5AN"
+    },
+    {
+      "source": "Djj1CxB32",
+      "sourceHandle": "2",
+      "target": "Sc2W2IDF6",
+      "targetHandle": null,
+      "id": "j97Jy03hA"
     }
   ]
 }
