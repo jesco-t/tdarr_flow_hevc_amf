@@ -15,8 +15,8 @@
       "fpEnabled": true,
       "id": "QJLkYEn9J",
       "position": {
-        "x": 118.25217288438517,
-        "y": -381.65948142650416
+        "x": 108,
+        "y": -372
       }
     },
     {
@@ -27,8 +27,8 @@
       "fpEnabled": true,
       "id": "rzNsa0Rye",
       "position": {
-        "x": 92.99230806118865,
-        "y": -457.6179410913416
+        "x": 36,
+        "y": -456
       }
     },
     {
@@ -42,8 +42,8 @@
       "fpEnabled": true,
       "id": "b6Xol6HRk",
       "position": {
-        "x": 58.354151862161416,
-        "y": -767.1232668740745
+        "x": 60,
+        "y": -828
       }
     },
     {
@@ -74,7 +74,7 @@
       }
     },
     {
-      "name": "Execute",
+      "name": "Execute set container to MKV",
       "sourceRepo": "Community",
       "pluginName": "ffmpegCommandExecute",
       "version": "1.0.0",
@@ -97,8 +97,8 @@
       "fpEnabled": true,
       "id": "lVK7rH6Cu",
       "position": {
-        "x": 142.88900054104832,
-        "y": -309.09162395182307
+        "x": 132,
+        "y": -228
       }
     },
     {
@@ -109,8 +109,8 @@
       "fpEnabled": true,
       "id": "oC8M33ZUC",
       "position": {
-        "x": 58.20911467547654,
-        "y": -836.8749223691532
+        "x": 60,
+        "y": -900
       }
     },
     {
@@ -124,8 +124,8 @@
       "fpEnabled": true,
       "id": "2ZbHMe5Hq",
       "position": {
-        "x": 426.56674324152453,
-        "y": -420.2800460981901
+        "x": 396,
+        "y": -288
       }
     },
     {
@@ -135,10 +135,42 @@
       "version": "1.0.0",
       "id": "UWN4PlMFb",
       "position": {
-        "x": -36,
-        "y": -312
+        "x": 132,
+        "y": -300
       },
       "fpEnabled": true
+    },
+    {
+      "name": "Set isMKV to \"no\"",
+      "sourceRepo": "Community",
+      "pluginName": "setFlowVariable",
+      "version": "1.0.0",
+      "id": "bdf2a5qly",
+      "position": {
+        "x": 204,
+        "y": -756
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "variable": "{{{args.userVariables.library.isMKV}}}",
+        "value": "no"
+      }
+    },
+    {
+      "name": "Set isMKV to \"yes\"",
+      "sourceRepo": "Community",
+      "pluginName": "setFlowVariable",
+      "version": "1.0.0",
+      "id": "eS3wXAiCr",
+      "position": {
+        "x": -60,
+        "y": -756
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "variable": "{{{args.userVariables.library.isMKV}}}",
+        "value": "yes"
+      }
     }
   ],
   "flowEdges": [
@@ -157,20 +189,6 @@
       "id": "vOHVHmu1s"
     },
     {
-      "source": "b6Xol6HRk",
-      "sourceHandle": "2",
-      "target": "RIv_IRBcO",
-      "targetHandle": null,
-      "id": "SkHaqyck0"
-    },
-    {
-      "source": "b6Xol6HRk",
-      "sourceHandle": "1",
-      "target": "rzNsa0Rye",
-      "targetHandle": null,
-      "id": "0f8XhAq0W"
-    },
-    {
       "source": "lyO2h-yl4",
       "sourceHandle": "1",
       "target": "rzNsa0Rye",
@@ -183,13 +201,6 @@
       "target": "QJLkYEn9J",
       "targetHandle": null,
       "id": "RubApS90V"
-    },
-    {
-      "source": "QJLkYEn9J",
-      "sourceHandle": "2",
-      "target": "lVK7rH6Cu",
-      "targetHandle": null,
-      "id": "eEZXAC0yk"
     },
     {
       "source": "oC8M33ZUC",
@@ -225,6 +236,48 @@
       "target": "2ZbHMe5Hq",
       "targetHandle": null,
       "id": "zIH1EYMuX"
+    },
+    {
+      "source": "QJLkYEn9J",
+      "sourceHandle": "2",
+      "target": "UWN4PlMFb",
+      "targetHandle": null,
+      "id": "5-HzZNN5j"
+    },
+    {
+      "source": "UWN4PlMFb",
+      "sourceHandle": "1",
+      "target": "lVK7rH6Cu",
+      "targetHandle": null,
+      "id": "RaulKP8x2"
+    },
+    {
+      "source": "b6Xol6HRk",
+      "sourceHandle": "1",
+      "target": "eS3wXAiCr",
+      "targetHandle": null,
+      "id": "Kp-fQ0RFo"
+    },
+    {
+      "source": "eS3wXAiCr",
+      "sourceHandle": "1",
+      "target": "rzNsa0Rye",
+      "targetHandle": null,
+      "id": "hfIaLpR1P"
+    },
+    {
+      "source": "b6Xol6HRk",
+      "sourceHandle": "2",
+      "target": "bdf2a5qly",
+      "targetHandle": null,
+      "id": "7Id-vsYjK"
+    },
+    {
+      "source": "bdf2a5qly",
+      "sourceHandle": "1",
+      "target": "RIv_IRBcO",
+      "targetHandle": null,
+      "id": "E91cpkdCO"
     }
   ]
 }
