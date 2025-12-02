@@ -143,7 +143,7 @@
       }
     },
     {
-      "name": "Execute",
+      "name": "Execute reorder streams",
       "sourceRepo": "Community",
       "pluginName": "ffmpegCommandExecute",
       "version": "1.0.0",
@@ -205,7 +205,7 @@
       "inputsDB": {
         "pluginSourceId": "Community:Tdarr_Plugin_x7ab_Remove_Subs"
       },
-      "fpEnabled": false,
+      "fpEnabled": true,
       "id": "GbGy0acJK",
       "position": {
         "x": 65.03579671587076,
@@ -313,8 +313,8 @@
       "version": "1.0.0",
       "id": "4nU3d7Vwq",
       "position": {
-        "x": -108,
-        "y": -972
+        "x": 120,
+        "y": -1116
       },
       "fpEnabled": true
     },
@@ -377,7 +377,7 @@
       "version": "1.0.0",
       "id": "Q_X59IeDe",
       "position": {
-        "x": 48,
+        "x": -144,
         "y": -972
       },
       "fpEnabled": true
