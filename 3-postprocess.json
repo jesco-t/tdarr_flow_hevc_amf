@@ -14,7 +14,7 @@
       "id": "BP_rW_Y44",
       "position": {
         "x": -264,
-        "y": 300
+        "y": 480
       }
     },
     {
@@ -53,7 +53,7 @@
       "id": "WhERoPgTs",
       "position": {
         "x": -264,
-        "y": 348
+        "y": 516
       }
     },
     {
@@ -143,8 +143,8 @@
       "fpEnabled": true,
       "id": "Pl3UaAirq",
       "position": {
-        "x": -84,
-        "y": 420
+        "x": -96,
+        "y": 600
       }
     },
     {
@@ -169,8 +169,8 @@
       "version": "1.0.0",
       "id": "MdlmyYgFk",
       "position": {
-        "x": 12,
-        "y": 288
+        "x": 36,
+        "y": 420
       },
       "fpEnabled": true,
       "inputsDB": {
@@ -184,8 +184,8 @@
       "version": "1.0.0",
       "id": "656YY-HtR",
       "position": {
-        "x": 12,
-        "y": 336
+        "x": 36,
+        "y": 492
       },
       "fpEnabled": true
     },
@@ -209,7 +209,35 @@
       "id": "zY-JIuroN",
       "position": {
         "x": 12,
-        "y": 216
+        "y": 228
+      },
+      "fpEnabled": true
+    },
+    {
+      "name": "Check isMKV = \"no\"",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "id": "ZAhOaiPrq",
+      "position": {
+        "x": 12,
+        "y": 300
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "variable": "{{{args.userVariables.library.isMKV}}}",
+        "value": "no"
+      }
+    },
+    {
+      "name": "If original container was not MKV, then save file even reduction is not enough (connection inactive).",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "id": "7YuDUH7hv",
+      "position": {
+        "x": -156,
+        "y": 372
       },
       "fpEnabled": true
     }
@@ -342,13 +370,6 @@
       "id": "vSHiHicmD"
     },
     {
-      "source": "zY-JIuroN",
-      "sourceHandle": "1",
-      "target": "MdlmyYgFk",
-      "targetHandle": null,
-      "id": "6gFmeylqS"
-    },
-    {
       "source": "Z6AEZDXc8",
       "sourceHandle": "1",
       "target": "zY-JIuroN",
@@ -361,6 +382,27 @@
       "target": "Z4GfLA-Nk",
       "targetHandle": null,
       "id": "T_hlSfoUu"
+    },
+    {
+      "source": "zY-JIuroN",
+      "sourceHandle": "1",
+      "target": "ZAhOaiPrq",
+      "targetHandle": null,
+      "id": "iOU1eOlaR"
+    },
+    {
+      "source": "ZAhOaiPrq",
+      "sourceHandle": "2",
+      "target": "MdlmyYgFk",
+      "targetHandle": null,
+      "id": "FuBoT8Vuh"
+    },
+    {
+      "source": "ZAhOaiPrq",
+      "sourceHandle": "1",
+      "target": "7YuDUH7hv",
+      "targetHandle": null,
+      "id": "uGTu6hXs0"
     }
   ]
 }
