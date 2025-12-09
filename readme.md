@@ -1,6 +1,6 @@
 # GPU Enabled TDARR Transcoding Flow
 
-![](https://img.shields.io/badge/tdarr-v2-orange) ![](https://img.shields.io/badge/verified-AMD 9060XT-ef0707) 
+![](https://img.shields.io/badge/tdarr-v2-orange) ![](https://img.shields.io/badge/verified-AMD%209060XT-ef0707) 
 
 Complete tdarr transcoding flow for GPU transcoding with an AMD GPU that supports hevc_amf. Itstrips any subtitles from the container, re-orders the streams, changes container to MKV, transcodes as H.265 and notifies Radarr/Sonarr.
 
