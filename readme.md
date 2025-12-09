@@ -1,6 +1,6 @@
 # GPU Enabled TDARR Transcoding Flow
 
-![](https://img.shields.io/badge/tdarr-v2-orange)
+![](https://img.shields.io/badge/tdarr-v2-orange) ![](https://img.shields.io/badge/AMD-9060XT-ef0707) 
 
 Require AMD AMF GPU. The most important line is the FFMPEG command:
 
