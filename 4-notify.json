@@ -1,9 +1,21 @@
 {
   "_id": "dDuhVb_7n",
-  "name": "Step 4: Notify Success",
-  "description": "Step 4: Notify Success",
+  "name": "Step 4: Notify",
+  "description": "Step 4: Notify",
   "tags": "",
   "flowPlugins": [
+    {
+      "name": "Library is Movies",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "id": "ZHQnHc9kG",
+      "position": {
+        "x": 324,
+        "y": -72
+      },
+      "fpEnabled": true
+    },
     {
       "name": "Notify Radarr",
       "sourceRepo": "Community",
@@ -45,8 +57,8 @@
       "fpEnabled": true,
       "id": "KFFcjhpSf",
       "position": {
-        "x": 207.56634628298482,
-        "y": -128.44078686758826
+        "x": 204,
+        "y": -204
       }
     },
     {
@@ -116,7 +128,7 @@
       }
     },
     {
-      "name": "Wait 30s",
+      "name": "Wait 15s",
       "sourceRepo": "Community",
       "pluginName": "waitTimeout",
       "version": "1.0.0",
@@ -127,11 +139,11 @@
       },
       "fpEnabled": true,
       "inputsDB": {
-        "amount": "30"
+        "amount": "15"
       }
     },
     {
-      "name": "Wait 30s",
+      "name": "Wait 15s",
       "sourceRepo": "Community",
       "pluginName": "waitTimeout",
       "version": "1.0.0",
@@ -142,11 +154,11 @@
       },
       "fpEnabled": true,
       "inputsDB": {
-        "amount": "30"
+        "amount": "15"
       }
     },
     {
-      "name": "Wait 30s",
+      "name": "Wait 15s",
       "sourceRepo": "Community",
       "pluginName": "waitTimeout",
       "version": "1.0.0",
@@ -155,10 +167,13 @@
         "x": 48,
         "y": 84
       },
-      "fpEnabled": true
+      "fpEnabled": true,
+      "inputsDB": {
+        "amount": "15"
+      }
     },
     {
-      "name": "Wait 30s",
+      "name": "Wait 15s",
       "sourceRepo": "Community",
       "pluginName": "waitTimeout",
       "version": "1.0.0",
@@ -169,24 +184,48 @@
       },
       "fpEnabled": true,
       "inputsDB": {
-        "amount": "30"
+        "amount": "15"
       }
     },
     {
-      "name": "Is file tv show?",
+      "name": "Is Library TV?",
       "sourceRepo": "Community",
       "pluginName": "checkFlowVariable",
       "version": "1.0.0",
       "id": "Djj1CxB32",
       "position": {
         "x": 204,
-        "y": -60
+        "y": -144
       },
       "fpEnabled": true,
       "inputsDB": {
-        "variable": "{{{args.variables.user.isShow}}}",
-        "value": "true"
+        "variable": "{{{args.userVariables.library.library_type}}}",
+        "value": "shows"
       }
+    },
+    {
+      "name": "Library is TV",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "id": "SRUEV0XE_",
+      "position": {
+        "x": 60,
+        "y": -72
+      },
+      "fpEnabled": true
+    },
+    {
+      "name": "Transcoding/Remuxing flow finished.",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "id": "5gHnxlr_I",
+      "position": {
+        "x": 180,
+        "y": 384
+      },
+      "fpEnabled": true
     }
   ],
   "flowEdges": [
@@ -255,17 +294,87 @@
     },
     {
       "source": "Djj1CxB32",
+      "sourceHandle": "2",
+      "target": "ZHQnHc9kG",
+      "targetHandle": null,
+      "id": "0_MPu3cHm"
+    },
+    {
+      "source": "ZHQnHc9kG",
+      "sourceHandle": "1",
+      "target": "Sc2W2IDF6",
+      "targetHandle": null,
+      "id": "IaIB9yU1_"
+    },
+    {
+      "source": "SRUEV0XE_",
       "sourceHandle": "1",
       "target": "mQJzP_USK",
       "targetHandle": null,
-      "id": "J1eAIZ5AN"
+      "id": "bPako6haO"
     },
     {
       "source": "Djj1CxB32",
-      "sourceHandle": "2",
-      "target": "Sc2W2IDF6",
+      "sourceHandle": "1",
+      "target": "SRUEV0XE_",
       "targetHandle": null,
-      "id": "j97Jy03hA"
+      "id": "Z12G7wPkg"
+    },
+    {
+      "source": "mQJzP_USK",
+      "sourceHandle": "2",
+      "target": "B8iO2EIWU",
+      "targetHandle": null,
+      "id": "NoDyK6c9z"
+    },
+    {
+      "source": "Sc2W2IDF6",
+      "sourceHandle": "2",
+      "target": "tE21Uwa-U",
+      "targetHandle": null,
+      "id": "ZXHMPtr1_"
+    },
+    {
+      "source": "c2V_SUBee",
+      "sourceHandle": "2",
+      "target": "TGa-1OFqh",
+      "targetHandle": null,
+      "id": "b93vwCtdI"
+    },
+    {
+      "source": "OOwHEKpTp",
+      "sourceHandle": "2",
+      "target": "1mtv4hWTg",
+      "targetHandle": null,
+      "id": "m_8ataoqj"
+    },
+    {
+      "source": "ci1AxbWJz",
+      "sourceHandle": "1",
+      "target": "5gHnxlr_I",
+      "targetHandle": null,
+      "id": "HfoXW3M5W"
+    },
+    {
+      "source": "ci1AxbWJz",
+      "sourceHandle": "2",
+      "target": "5gHnxlr_I",
+      "targetHandle": null,
+      "id": "0vlJsu3PJ"
+    },
+    {
+      "source": "ioR2PhUeV",
+      "sourceHandle": "1",
+      "target": "5gHnxlr_I",
+      "targetHandle": null,
+      "id": "-GuarTF5m"
+    },
+    {
+      "source": "ioR2PhUeV",
+      "sourceHandle": "2",
+      "target": "5gHnxlr_I",
+      "targetHandle": null,
+      "id": "tRL7CJExQ"
     }
   ]
 }
