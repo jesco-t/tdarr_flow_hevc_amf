@@ -1,34 +1,51 @@
 {
   "_id": "DSIe_eLLU",
-  "name": "Step 2: Video to MKV and h265/av1",
-  "description": "Step 2: Video to MKV and h265/av1",
+  "name": "Step 2: Transcode to H.265",
+  "description": "Step 2: Transcode to H.265",
   "tags": "",
   "flowPlugins": [
     {
-      "name": "Check Video Codec is AV1",
+      "name": "Tag as \"Needs CPU\"",
       "sourceRepo": "Community",
-      "pluginName": "checkVideoCodec",
+      "pluginName": "tagsWorkerType",
       "version": "1.0.0",
-      "inputsDB": {
-        "codec": "av1"
-      },
-      "fpEnabled": true,
-      "id": "QJLkYEn9J",
+      "id": "iyzopRQs2",
       "position": {
-        "x": 108,
-        "y": -372
+        "x": 240,
+        "y": -384
+      },
+      "fpEnabled": false,
+      "inputsDB": {
+        "requiredWorkerType": "CPU"
       }
     },
     {
-      "name": "Check Video Codec is H.265 (hevc)",
+      "name": "Transcode using CPU encoder for best quality.",
       "sourceRepo": "Community",
-      "pluginName": "checkVideoCodec",
+      "pluginName": "comment",
       "version": "1.0.0",
-      "fpEnabled": true,
-      "id": "rzNsa0Rye",
+      "id": "SjyaDhqqy",
       "position": {
-        "x": 36,
-        "y": -456
+        "x": 240,
+        "y": -444
+      },
+      "fpEnabled": false
+    },
+    {
+      "name": "Transcode to H.265 (GPU, FFMPEG)",
+      "sourceRepo": "Community",
+      "pluginName": "runClassicTranscodePlugin",
+      "version": "2.0.0",
+      "inputsDB": {
+        "pluginSourceId": "Community:Tdarr_Plugin_075a_Transcode_Customisable",
+        "cli": "ffmpeg",
+        "transcode_arguments": "<io> -c:v hevc_amf -rc 2 -quality quality -b:v {{{args.variables.user.h265_bitrate}}} -maxrate {{{args.variables.user.h265_bitrate_max}}} -qp_i 20 -qp_p 22 -g 240 -tier main -profile main"
+      },
+      "fpEnabled": true,
+      "id": "-UHNpG82q",
+      "position": {
+        "x": 12,
+        "y": -336
       }
     },
     {
@@ -74,7 +91,7 @@
       }
     },
     {
-      "name": "Execute set container to MKV",
+      "name": "Execute ffmpeg \"Set Container to MKV\"",
       "sourceRepo": "Community",
       "pluginName": "ffmpegCommandExecute",
       "version": "1.0.0",
@@ -94,11 +111,11 @@
         "pluginSourceId": "Community:Tdarr_Plugin_MC93_Migz1FFMPEG_CPU",
         "bitrate_cutoff": "{{{args.variables.user.h265_bitrate}}}"
       },
-      "fpEnabled": true,
+      "fpEnabled": false,
       "id": "lVK7rH6Cu",
       "position": {
-        "x": 132,
-        "y": -228
+        "x": 240,
+        "y": -324
       }
     },
     {
@@ -124,19 +141,19 @@
       "fpEnabled": true,
       "id": "2ZbHMe5Hq",
       "position": {
-        "x": 396,
-        "y": -288
+        "x": 132,
+        "y": -192
       }
     },
     {
-      "name": "Transcode using CPU encoder for best quality.",
+      "name": "Transcode using GPU.",
       "sourceRepo": "Community",
       "pluginName": "comment",
       "version": "1.0.0",
       "id": "UWN4PlMFb",
       "position": {
-        "x": 132,
-        "y": -300
+        "x": 12,
+        "y": -444
       },
       "fpEnabled": true
     },
@@ -163,13 +180,28 @@
       "version": "1.0.0",
       "id": "eS3wXAiCr",
       "position": {
-        "x": -60,
-        "y": -756
+        "x": 12,
+        "y": -636
       },
       "fpEnabled": true,
       "inputsDB": {
         "variable": "{{{args.userVariables.library.isMKV}}}",
         "value": "yes"
+      }
+    },
+    {
+      "name": "Tag as \"Needs GPU (AMF)\"",
+      "sourceRepo": "Community",
+      "pluginName": "tagsWorkerType",
+      "version": "1.0.0",
+      "id": "9y39OPjF-",
+      "position": {
+        "x": 12,
+        "y": -384
+      },
+      "fpEnabled": true,
+      "inputsDB": {
+        "requiredWorkerType": "GPU:amf"
       }
     }
   ],
@@ -189,20 +221,6 @@
       "id": "vOHVHmu1s"
     },
     {
-      "source": "lyO2h-yl4",
-      "sourceHandle": "1",
-      "target": "rzNsa0Rye",
-      "targetHandle": null,
-      "id": "QZ5l33i2d"
-    },
-    {
-      "source": "rzNsa0Rye",
-      "sourceHandle": "2",
-      "target": "QJLkYEn9J",
-      "targetHandle": null,
-      "id": "RubApS90V"
-    },
-    {
       "source": "oC8M33ZUC",
       "sourceHandle": "1",
       "target": "b6Xol6HRk",
@@ -217,20 +235,6 @@
       "id": "hDa-YNEJ-"
     },
     {
-      "source": "QJLkYEn9J",
-      "sourceHandle": "1",
-      "target": "2ZbHMe5Hq",
-      "targetHandle": null,
-      "id": "GetcY8c8G"
-    },
-    {
-      "source": "rzNsa0Rye",
-      "sourceHandle": "1",
-      "target": "2ZbHMe5Hq",
-      "targetHandle": null,
-      "id": "L_19bE6c7"
-    },
-    {
       "source": "lVK7rH6Cu",
       "sourceHandle": "2",
       "target": "2ZbHMe5Hq",
@@ -238,32 +242,11 @@
       "id": "zIH1EYMuX"
     },
     {
-      "source": "QJLkYEn9J",
-      "sourceHandle": "2",
-      "target": "UWN4PlMFb",
-      "targetHandle": null,
-      "id": "5-HzZNN5j"
-    },
-    {
-      "source": "UWN4PlMFb",
-      "sourceHandle": "1",
-      "target": "lVK7rH6Cu",
-      "targetHandle": null,
-      "id": "RaulKP8x2"
-    },
-    {
       "source": "b6Xol6HRk",
       "sourceHandle": "1",
       "target": "eS3wXAiCr",
       "targetHandle": null,
       "id": "Kp-fQ0RFo"
-    },
-    {
-      "source": "eS3wXAiCr",
-      "sourceHandle": "1",
-      "target": "rzNsa0Rye",
-      "targetHandle": null,
-      "id": "hfIaLpR1P"
     },
     {
       "source": "b6Xol6HRk",
@@ -278,6 +261,62 @@
       "target": "RIv_IRBcO",
       "targetHandle": null,
       "id": "E91cpkdCO"
+    },
+    {
+      "source": "-UHNpG82q",
+      "sourceHandle": "2",
+      "target": "2ZbHMe5Hq",
+      "targetHandle": null,
+      "id": "YEjgSrWV9"
+    },
+    {
+      "source": "-UHNpG82q",
+      "sourceHandle": "1",
+      "target": "2ZbHMe5Hq",
+      "targetHandle": null,
+      "id": "2wr89GNkK"
+    },
+    {
+      "source": "eS3wXAiCr",
+      "sourceHandle": "1",
+      "target": "UWN4PlMFb",
+      "targetHandle": null,
+      "id": "GIfV0Ym3f"
+    },
+    {
+      "source": "lyO2h-yl4",
+      "sourceHandle": "1",
+      "target": "UWN4PlMFb",
+      "targetHandle": null,
+      "id": "KZIWxhZOB"
+    },
+    {
+      "source": "UWN4PlMFb",
+      "sourceHandle": "1",
+      "target": "9y39OPjF-",
+      "targetHandle": null,
+      "id": "Nxg3RrZAg"
+    },
+    {
+      "source": "9y39OPjF-",
+      "sourceHandle": "1",
+      "target": "-UHNpG82q",
+      "targetHandle": null,
+      "id": "Sd20UpIr7"
+    },
+    {
+      "source": "SjyaDhqqy",
+      "sourceHandle": "1",
+      "target": "iyzopRQs2",
+      "targetHandle": null,
+      "id": "k_WrzZR1T"
+    },
+    {
+      "source": "iyzopRQs2",
+      "sourceHandle": "1",
+      "target": "lVK7rH6Cu",
+      "targetHandle": null,
+      "id": "jF191jMd2"
     }
   ]
 }
