@@ -12,4 +12,4 @@ It took a while to get right. The most important realization was that there is a
 ffmpeg -c:v hevc_amf -rc 4 -quality quality -b:v 6000k -maxrate 9000k -qp_i 20 -qp_p 22 -g 240 -tier main -profile main
 ```
 
-Bitrate and maxrate are set with user variables. The baseline bitrates are defined in the library.
+Bitrate and maxrate are set with user variables. The baseline bitrates are defined in the library - they need to be entered in bps.
