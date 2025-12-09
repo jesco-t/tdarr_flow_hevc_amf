@@ -1,7 +1,7 @@
 {
   "_id": "fnSIS2m2K",
-  "name": "Step 3: Postprocess Video",
-  "description": "Step 3: Postprocess Video",
+  "name": "Step 3: Postprocess",
+  "description": "Step 3: Postprocess",
   "tags": "",
   "flowPlugins": [
     {
@@ -128,8 +128,8 @@
       "fpEnabled": true,
       "id": "tzL4sAngi",
       "position": {
-        "x": -372,
-        "y": -12
+        "x": -96,
+        "y": -264
       }
     },
     {
@@ -214,7 +214,7 @@
       "fpEnabled": true
     },
     {
-      "name": "Check isMKV = \"no\"",
+      "name": "Check if original file is MKV (isMKV = \"no\")",
       "sourceRepo": "Community",
       "pluginName": "checkFlowVariable",
       "version": "1.0.0",
@@ -225,7 +225,7 @@
       },
       "fpEnabled": true,
       "inputsDB": {
-        "variable": "{{{args.userVariables.library.isMKV}}}",
+        "variable": "{{{args.userVariables.user.isMKV}}}",
         "value": "no"
       }
     },
@@ -236,8 +236,8 @@
       "version": "1.0.0",
       "id": "7YuDUH7hv",
       "position": {
-        "x": -156,
-        "y": 372
+        "x": -144,
+        "y": 360
       },
       "fpEnabled": true
     }
@@ -400,9 +400,9 @@
     {
       "source": "ZAhOaiPrq",
       "sourceHandle": "1",
-      "target": "7YuDUH7hv",
+      "target": "MdlmyYgFk",
       "targetHandle": null,
-      "id": "uGTu6hXs0"
+      "id": "CNd3JlDfF"
     }
   ]
 }
