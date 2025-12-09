@@ -7,8 +7,15 @@ Complete tdarr transcoding flow for GPU transcoding with an AMD GPU that support
 ## Flow Sequence
 
 * Check if input is already H.265 or AV1. If so then skip everything.
-
-If the target bitrate is smaller than the current bitrate of the existing file, it skips the transcoding. Also it does not touch existing H.265 or AV1 files. And it doesn't try to transcode anything in .avi or .mpg (didn't work reliably for me).
+* Check if input is .avi or .mpg. If so then skip everything (transcoding doesn't work reliably with those containers for me).
+* Strip subtitles from video file. Optionally, export subtitle streams as .srt for later use.
+* Select proper bitrate (average rate) and and bitrate_max (maximum allowed rate) depending on resolution. The bitrates are variables in the library.
+* Check if source file bitrate is larger than target bitrate. If so, it skips the transcoding.
+* Set output container to .mkv and reorder streams for maximum compatibility.
+* Transcode using an AMF enabled GPU worker (e.g. on a node on your desktop).
+* Remove any embedded images in the final file.
+* Check if file size is at most 90% of the source file. If it larger than 90% then discard the transcoded file.
+* Notify Radarr or Sonarr depending on library variable.
 
 ## Key FFMPEG Command for AMD
 
