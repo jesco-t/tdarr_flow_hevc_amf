@@ -18,4 +18,32 @@ It took a while to get right. The most important realization was that there is a
 ffmpeg -c:v hevc_amf -rc 4 -quality quality -b:v 6000k -maxrate 9000k -qp_i 20 -qp_p 22 -g 240 -tier main -profile main
 ```
 
+*Parameter explanations* 
+
+* rc vbr_quality
+
+For AMF, this is the best quality-oriented rate control.
+FFmpeg aliases:
+
+* vbr_quality = AMF RC mode 4
+
+Often gives noticeably better results than plain VBR or CBR.
+
+* quality quality
+
+Enables AMF’s quality-first path.
+This improves detail retention but uses more GPU cycles.
+
+* `b:v` + `-maxrate`
+
+AMF HEVC benefits heavily from setting both, target and allowed spike. AMF without -maxrate can bitrate-spike massively.
+
+* -qp_i / -qp_p
+
+AMF doesn’t expose full advanced tuning like NVENC, but fixed QP suggestions help stabilize quality. AMF ignores B-frame QP because HEVC B-frames = unsupported.
+
+* -g 240
+
+Reasonable GOP length for streaming or local archive. You may shorten this to -g 120 if you want more frequent IDR frames.
+
 Bitrate and maxrate are set with user variables. The baseline bitrates are defined in the library - they need to be entered in bps.
