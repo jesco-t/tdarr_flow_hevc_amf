@@ -19,10 +19,10 @@ Complete tdarr transcoding flow for GPU transcoding with an AMD GPU that support
 
 ## Screenshots
 
-[<img src="images/flow-step-1.jpg" width="250" />](images/flow-step-1.jpg)
-[<img src="images/flow-step-2.jpg" width="250" />](images/flow-step-2.jpg)
-[<img src="images/flow-step-3.jpg" width="250" />](images/flow-step-3.jpg)
-[<img src="images/flow-step-4.jpg" width="250" />](images/flow-step-4.jpg)
+[<img src="images/flow-step-1.jpg" height="300" />](images/flow-step-1.jpg)
+[<img src="images/flow-step-2.jpg" height="300" />](images/flow-step-2.jpg)
+[<img src="images/flow-step-3.jpg" height="300" />](images/flow-step-3.jpg)
+[<img src="images/flow-step-4.jpg" height="300" />](images/flow-step-4.jpg)
 
 ## Installation
 
