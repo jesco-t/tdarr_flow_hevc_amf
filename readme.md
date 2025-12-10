@@ -17,6 +17,10 @@ Complete tdarr transcoding flow for GPU transcoding with an AMD GPU that support
 * Check if file size is at most 90% of the source file. If it larger than 90% then discard the transcoded file.
 * Notify Radarr or Sonarr depending on library variable.
 
+## Installation
+
+Import the JSON code for each step into tdarr by going into the *<Flow>* section, *<Flow +>* and then *<Import JSON Template>*. You can copy and paste the JSON into the textbox. In the *<Library>* you can then select the starting flow step under *<Transcode>*.
+
 ## Key FFMPEG Command for AMD
 
 It took a while to get right. The most important realization was that there is a customizable FFMPEG plugin for the flow. The line for FFMPEG command with AMF reads:
