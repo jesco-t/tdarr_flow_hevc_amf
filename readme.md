@@ -19,7 +19,7 @@ Complete tdarr transcoding flow for GPU transcoding with an AMD GPU that support
 
 ## Installation
 
-Import the JSON code for each step into tdarr by going into the *<Flow>* section, *<Flow +>* and then *<Import JSON Template>*. You can copy and paste the JSON into the textbox. In the *<Library>* you can then select the starting flow step under *<Transcode>*.
+Import the JSON code for each step into tdarr by going into the **Flow** section, **Flow +** and then **Import JSON Template**. You can copy and paste the JSON into the textbox. In the **Library** you can then select the starting flow step under **Transcode**.
 
 ## Key FFMPEG Command for AMD
 
