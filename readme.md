@@ -28,6 +28,22 @@ Complete tdarr transcoding flow for GPU transcoding with an AMD GPU that support
 
 Import the JSON code for each step into tdarr by going into the **Flow** section, **Flow +** and then **Import JSON Template**. You can copy and paste the JSON into the textbox. In the **Library** you can then select the starting flow step under **Transcode**.
 
+Bitrate and maxrate are set with user variables. The baseline bitrates are defined in the library - they need to be entered in bps.
+
+| variable          | value    | comment  |
+| ----------------- | -------- | -------- |
+| bitrate_2160p     | 24000000 |          |
+| bitrate_2160p_max | 30000000 |          |
+| bitrate_1080p     | 6000000  |          |
+| bitrate_1080p_max | 9000000  |          |
+| bitrate_720p      | 3000000  |          |
+| bitrate_720p_max  | 4500000  |          |
+| bitrate_576p      | 1500000  |          |
+| bitrate_576p_max  | 2250000  |          |
+| bitrate_480p      | 1250000  |          |
+| bitrate_480p_max  | 1750000  |          |
+| library_type      | movies   | or shows |
+
 ## Key FFMPEG Command for AMD
 
 It took a while to get right. The most important realization was that there is a customizable FFMPEG plugin for the flow. The line for FFMPEG command with AMF reads:
@@ -58,5 +74,3 @@ AMF doesn’t expose full advanced tuning like NVENC, but fixed QP suggestions h
 * `g 240`
 
 Reasonable GOP length for streaming or local archive. You may shorten this to -g 120 if you want more frequent IDR frames.
-
-Bitrate and maxrate are set with user variables. The baseline bitrates are defined in the library - they need to be entered in bps.
