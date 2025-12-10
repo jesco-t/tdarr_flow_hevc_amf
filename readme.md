@@ -17,6 +17,10 @@ Complete tdarr transcoding flow for GPU transcoding with an AMD GPU that support
 * Check if file size is at most 90% of the source file. If it larger than 90% then discard the transcoded file.
 * Notify Radarr or Sonarr depending on library variable.
 
+## Screenshots
+
+![](images/flow-step-1.jpg)
+
 ## Installation
 
 Import the JSON code for each step into tdarr by going into the **Flow** section, **Flow +** and then **Import JSON Template**. You can copy and paste the JSON into the textbox. In the **Library** you can then select the starting flow step under **Transcode**.
