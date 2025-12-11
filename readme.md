@@ -4,6 +4,8 @@
 
 Complete tdarr transcoding flow for GPU transcoding with an AMD GPU that supports hevc_amf. Itstrips any subtitles from the container, re-orders the streams, changes container to MKV, transcodes as H.265 and notifies Radarr/Sonarr. Audio is not touched.
 
+[https://home.tdarr.io](https://home.tdarr.io)
+
 ## Flow Sequence
 
 * Check if input is already H.265 or AV1. If so then skip everything.
