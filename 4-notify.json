@@ -22,8 +22,8 @@
       "pluginName": "notifyRadarrOrSonarr",
       "version": "2.0.0",
       "inputsDB": {
-        "arr_api_key": "7f626dafbec64c8198641234d287f862",
-        "arr_host": "http://192.168.178.165:7878"
+        "arr_api_key": "secret",
+        "arr_host": "http://192.168.xxx.xxx:7878"
       },
       "fpEnabled": true,
       "id": "Sc2W2IDF6",
@@ -39,8 +39,8 @@
       "version": "2.0.0",
       "inputsDB": {
         "arr": "sonarr",
-        "arr_api_key": "55cc518176784b4e9ac32abadbef2f75",
-        "arr_host": "http://192.168.178.165:8989"
+        "arr_api_key": "secret",
+        "arr_host": "http://192.168.xxx.xxx:8989"
       },
       "fpEnabled": true,
       "id": "mQJzP_USK",
@@ -73,8 +73,8 @@
       },
       "fpEnabled": true,
       "inputsDB": {
-        "arr_api_key": "7f626dafbec64c8198641234d287f862",
-        "arr_host": "http://192.168.178.165:7878"
+        "arr_api_key": "secret",
+        "arr_host": "http://192.168.xxx.xxx:7878"
       }
     },
     {
@@ -89,8 +89,8 @@
       },
       "fpEnabled": true,
       "inputsDB": {
-        "arr_api_key": "7f626dafbec64c8198641234d287f862",
-        "arr_host": "http://192.168.178.165:7878"
+        "arr_api_key": "secret",
+        "arr_host": "http://192.168.xxx.xxx:7878"
       }
     },
     {
@@ -106,8 +106,8 @@
       "fpEnabled": true,
       "inputsDB": {
         "arr": "sonarr",
-        "arr_host": "http://192.168.178.165:8989",
-        "arr_api_key": "55cc518176784b4e9ac32abadbef2f75"
+        "arr_host": "http://192.168.xxx.xxx:8989",
+        "arr_api_key": "secret"
       }
     },
     {
@@ -122,8 +122,8 @@
       },
       "fpEnabled": true,
       "inputsDB": {
-        "arr_api_key": "55cc518176784b4e9ac32abadbef2f75",
-        "arr_host": "http://192.168.178.165:8989",
+        "arr_api_key": "secret",
+        "arr_host": "http://192.168.xxx.xxx:8989",
         "arr": "sonarr"
       }
     },
