@@ -391,7 +391,7 @@
       },
       "fpEnabled": true,
       "inputsDB": {
-        "lessThan": "{{{args.userVariables.library.bitrate_1080p}}}",
+        "lessThan": "{{{args.userVariables.user.h265_bitrate}}}",
         "unit": "bps"
       }
     }
